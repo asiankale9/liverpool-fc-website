@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liverpool FC Entertainment Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>LFC Hub</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#banner" onclick="showSection('banner')">Banner Maker</a></li>
+                <li><a href="#whatif" onclick="showSection('whatif')">What If?</a></li>
+                <li><a href="#players" onclick="showSection('players')">Players</a></li>
+                <li><a href="#tools" onclick="showSection('tools')">Tools</a></li>
+                <li><a href="#" onclick="toggleTheme()" class="theme-toggle"><i class="fas fa-moon"></i></a></li>
+            </ul>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Liverpool FC Entertainment Hub</h1>
+                    <p>Explore the rich history of the Reds, celebrate our legends, and engage with interactive tools built for true supporters.</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <strong>19</strong>
+                            <span>League Titles</span>
+                        </div>
+                        <div class="stat">
+                            <strong>6</strong>
+                            <span>European Cups</span>
+                        </div>
+                        <div class="stat">
+                            <strong>Countless</strong>
+                            <span>Memories</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" onclick="showSection('banner')">
+                    <i class="fas fa-palette"></i>
+                    <h3>Banner Maker</h3>
+                    <p>Create custom LFC banners with player faces, slogans, and team colors.</p>
+                </div>
+                <div class="feature-card" onclick="showSection('whatif')">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>What If Theories</h3>
+                    <p>Explore alternate history scenarios and hypothetical transfers.</p>
+                </div>
+                <div class="feature-card" onclick="showSection('players')">
+                    <i class="fas fa-users"></i>
+                    <h3>Player Database</h3>
+                    <p>Browse current squad and legendary players with detailed statistics and stories.</p>
+                </div>
+                <div class="feature-card" onclick="showSection('tools')">
+                    <i class="fas fa-tools"></i>
+                    <h3>Interactive Tools</h3>
+                    <p>Formation simulator, player comparison, trophy cabinet, and more!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner Maker Section -->
+        <section id="banner" class="section">
+            <h2>Custom Banner Maker</h2>
+            <div class="banner-maker">
+                <div class="canvas-area">
+                    <canvas id="bannerCanvas" width="800" height="300"></canvas>
+                </div>
+                <div class="banner-controls">
+                    <div class="control-group">
+                        <label>Background Color:</label>
+                        <input type="color" id="bgColor" value="#c8102e" onchange="updateBanner()">
+                    </div>
+                    <div class="control-group">
+                        <label>Text:</label>
+                        <input type="text" id="bannerText" placeholder="Enter banner text" value="YOU'LL NEVER WALK ALONE" onchange="updateBanner()">
+                    </div>
+                    <div class="control-group">
+                        <label>Text Color:</label>
+                        <input type="color" id="textColor" value="#ffffff" onchange="updateBanner()">
+                    </div>
+                    <div class="control-group">
+                        <label>Font Size:</label>
+                        <input type="range" id="fontSize" min="20" max="100" value="60" onchange="updateBanner()">
+                    </div>
+                    <button class="btn btn-primary" onclick="downloadBanner()">Download Banner</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- What If Section -->
+        <section id="whatif" class="section">
+            <h2>What If Theories</h2>
+            <div class="whatif-container">
+                <div class="whatif-card" onclick="toggleWhatIfDetails(0)">
+                    <h3>What if we signed Pelé in 1975?</h3>
+                    <div class="whatif-details hidden">
+                        <p><strong>Theory:</strong> Pelé was at his peak in 1975, though his best years were behind him. At Liverpool, under Bill Shankly's management, Pelé could have added his global prestige to an already dominant European force.</p>
+                        <p><strong>Impact:</strong> 5 additional European Cup titles, increased global revenue, and a '3-peat' European dynasty.</p>
+                        <div class="stat-comparison">
+                            <div><strong>Reality:</strong> 3 European Cups (1977-1984)</div>
+                            <div><strong>What If:</strong> 8 European Cups by 1980</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="whatif-card" onclick="toggleWhatIfDetails(1)">
+                    <h3>What if Torres stayed until 2015?</h3>
+                    <div class="whatif-details hidden">
+                        <p><strong>Theory:</strong> Fernando Torres left Liverpool for Chelsea in 2011. Imagine if he'd remained loyal through the Rodgers era.</p>
+                        <p><strong>Impact:</strong> 50+ additional goals, the 2013-14 title chase becomes a reality with Torres' finishing.</p>
+                        <div class="stat-comparison">
+                            <div><strong>Torres Goals (2007-2011):</strong> 81 in 152 games</div>
+                            <div><strong>Hypothetical (2007-2015):</strong> 150+ goals total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="whatif-card" onclick="toggleWhatIfDetails(2)">
+                    <h3>What if we won the 2018 Champions League Final?</h3>
+                    <div class="whatif-details hidden">
+                        <p><strong>Theory:</strong> The 2017-18 Rome final was heartbreaking. Imagine Salah, Mané, and Firmino lifting the trophy.</p>
+                        <p><strong>Impact:</strong> Momentum for 2019 title push arrives one year earlier. Different transfer strategy emerges.</p>
+                        <div class="stat-comparison">
+                            <div><strong>Reality:</strong> 2019 Champions League Champions</div>
+                            <div><strong>What If:</strong> Back-to-back European Cups (2018-2019)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="whatif-card" onclick="toggleWhatIfDetails(3)">
+                    <h3>What if Gerrard never left for LA Galaxy?</h3>
+                    <div class="whatif-details hidden">
+                        <p><strong>Theory:</strong> Steven Gerrard departed in 2015. What if he stayed as a veteran leader through 2017?</p>
+                        <p><strong>Impact:</strong> Leadership for a young Salah and Mané. Possible 2017 title challenge with Gerrard's guidance.</p>
+                        <div class="stat-comparison">
+                            <div><strong>Gerrard Appearances:</strong> 710 (actual)</div>
+                            <div><strong>If Stayed:</strong> 750+ appearances, captain through transition</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Players Section -->
+        <section id="players" class="section">
+            <h2>Player Database</h2>
+            <div class="player-filters">
+                <input type="text" id="playerSearch" placeholder="Search players..." onkeyup="filterPlayers()">
+                <select id="playerEra" onchange="filterPlayers()">
+                    <option value="">All Eras</option>
+                    <option value="current">Current Squad</option>
+                    <option value="legend">Legends (Pre-2010)</option>
+                    <option value="recent">Recent (2010-2023)</option>
+                </select>
+            </div>
+            <div id="playerGrid" class="player-grid"></div>
+            <div id="playerModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close" onclick="closePlayerModal()">&times;</span>
+                    <div id="playerDetails" class="player-details-modal"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools" class="section">
+            <h2>Interactive Tools</h2>
+            <div class="tools-grid">
+                <div class="tool-card" onclick="showSection('formation')">
+                    <i class="fas fa-chess-board"></i>
+                    <h3>Formation Simulator</h3>
+                    <p>Build your dream XI with current squad</p>
+                </div>
+                <div class="tool-card" onclick="showSection('comparison')">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Player Comparison</h3>
+                    <p>Compare stats of any two players</p>
+                </div>
+                <div class="tool-card" onclick="showSection('trophy')">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Trophy Cabinet</h3>
+                    <p>View all LFC trophies and achievements</p>
+                </div>
+                <div class="tool-card" onclick="showSection('timeline')">
+                    <i class="fas fa-history"></i>
+                    <h3>LFC Timeline</h3>
+                    <p>Interactive history from 1892 to present</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formation Simulator -->
+        <section id="formation" class="section hidden">
+            <h2>Formation Simulator</h2>
+            <div class="formation-container">
+                <div class="formation-selector">
+                    <button class="formation-btn" onclick="setFormation('4-3-3')">4-3-3</button>
+                    <button class="formation-btn" onclick="setFormation('4-2-3-1')">4-2-3-1</button>
+                    <button class="formation-btn" onclick="setFormation('3-5-2')">3-5-2</button>
+                    <button class="formation-btn" onclick="setFormation('5-3-2')">5-3-2</button>
+                </div>
+                <div id="formationPitch" class="football-pitch"></div>
+                <div class="squad-list">
+                    <h3>Available Players</h3>
+                    <div id="squadPlayers" class="squad-items"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Player Comparison -->
+        <section id="comparison" class="section hidden">
+            <h2>Player Comparison</h2>
+            <div class="comparison-container">
+                <div class="comparison-selectors">
+                    <div class="selector">
+                        <label>Player 1:</label>
+                        <select id="player1" onchange="updateComparison()">
+                            <option value="">Select Player</option>
+                        </select>
+                    </div>
+                    <div class="selector">
+                        <label>Player 2:</label>
+                        <select id="player2" onchange="updateComparison()">
+                            <option value="">Select Player</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="comparisonResult" class="comparison-result hidden">
+                    <div class="comparison-cards">
+                        <div id="card1" class="comparison-card"></div>
+                        <div id="card2" class="comparison-card"></div>
+                    </div>
+                    <div class="stats-comparison">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trophy Cabinet -->
+        <section id="trophy" class="section hidden">
+            <h2>Trophy Cabinet</h2>
+            <div class="trophy-grid">
+                <div class="trophy-item">
+                    <div class="trophy-icon">👑</div>
+                    <h3>League Titles</h3>
+                    <p class="trophy-count">19</p>
+                    <p class="trophy-years">Last: 2019-20</p>
+                </div>
+                <div class="trophy-item">
+                    <div class="trophy-icon">🏆</div>
+                    <h3>European Cups</h3>
+                    <p class="trophy-count">6</p>
+                    <p class="trophy-years">Last: 2018-19</p>
+                </div>
+                <div class="trophy-item">
+                    <div class="trophy-icon">⭐</div>
+                    <h3>FA Cups</h3>
+                    <p class="trophy-count">8</p>
+                    <p class="trophy-years">Last: 2021-22</p>
+                </div>
+                <div class="trophy-item">
+                    <div class="trophy-icon">🎖️</div>
+                    <h3>League Cups</h3>
+                    <p class="trophy-count">11</p>
+                    <p class="trophy-years">Last: 2023-24</p>
+                </div>
+                <div class="trophy-item">
+                    <div class="trophy-icon">🌍</div>
+                    <h3>UEFA Cups</h3>
+                    <p class="trophy-count">3</p>
+                    <p class="trophy-years">Last: 1976</p>
+                </div>
+                <div class="trophy-item">
+                    <div class="trophy-icon">🎗️</div>
+                    <h3>Super Cups</h3>
+                    <p class="trophy-count">15+</p>
+                    <p class="trophy-years">Last: 2019</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline -->
+        <section id="timeline" class="section hidden">
+            <h2>LFC Timeline (1892-Present)</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">1892</div>
+                    <div class="timeline-content">
+                        <h3>Foundation</h3>
+                        <p>Liverpool Football Club is founded. The club begins its legendary journey.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1947</div>
+                    <div class="timeline-content">
+                        <h3>First European Cup</h3>
+                        <p>Liverpool wins its first major European trophy under Shankly.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1977</div>
+                    <div class="timeline-content">
+                        <h3>European Dominance Begins</h3>
+                        <p>The Reds begin their era of European Cup supremacy (1977-1984).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1989</div>
+                    <div class="timeline-content">
+                        <h3>Hillsborough</h3>
+                        <p>A dark day for football. 97 supporters tragically lose their lives. Liverpool remembers.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2004</div>
+                    <div class="timeline-content">
+                        <h3>Miracle of Istanbul</h3>
+                        <p>Liverpool comes back from 3-0 down to win the Champions League. Unforgettable.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2019</div>
+                    <div class="timeline-content">
+                        <h3>Champions of Europe</h3>
+                        <p>After 14 years, Liverpool wins the Champions League, defeating Tottenham 2-0 in Madrid.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2020</div>
+                    <div class="timeline-content">
+                        <h3>Premier League Glory</h3>
+                        <p>Liverpool FC wins the Premier League after 30 years. The wait is over.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="players-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
